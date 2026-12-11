@@ -278,3 +278,28 @@ restore its matching JavaScript file and resource URL (use a fresh cache-busting
 query if needed); no health data rollback is required solely for this release.
 Continue real HA validation, including actual reminders, scheduled meals and
 the midnight boundary, before promoting to stable.
+
+## Stable health release (v0.2.6)
+
+Version 0.2.6 has the same runtime code and health storage as beta.3.
+
+1. Back up Home Assistant, including the health store, dashboard and `www` files.
+2. Install `v0.2.6` through HACS and restart Home Assistant Core. Do not remove
+   the existing config entry, health store or pet photos.
+3. If upgrading from beta.3 with its matching card installed, keep the existing
+   `/local/mova-pet-health-card.js?v=8` resource. No JavaScript update is required.
+   For earlier releases, copy the stable card using the command below and edit
+   the existing resource URL to `?v=8` (or a fresh query if necessary).
+
+   ```sh
+   mkdir -p /config/www
+   curl -fL https://raw.githubusercontent.com/GuillaumeBerland/ha-mova-nutripal/v0.2.6/dashboard/mova-pet-health-card.js -o /config/www/mova-pet-health-card.js.new && mv /config/www/mova-pet-health-card.js.new /config/www/mova-pet-health-card.js
+   ```
+
+4. Reload the browser if the resource changed. Verify the retained histories,
+   photos, care follow-ups and normal scheduled feeding.
+
+No dashboard regeneration, data re-import or reminder automation changes are
+required. Rolling back to beta.3 requires no storage migration solely because
+of this release; retain a backup and use the matching card. The feeder remains
+cloud-connected. The native read-only health summary is still available.

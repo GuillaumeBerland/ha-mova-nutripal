@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.6 — local pet health tracking
+- Consolidate the 0.2.6 alpha and beta releases: local profiles, dated weight history, shared food periods and individual care records.
+- Include optional local photos and colours, atomic care follow-up renewal, quick weighing entry, visual age warnings and optional health reminders.
+- Promote beta.3 after reported stable daily use on the maintainer's NutriPal 10 Ultra. No runtime changes from beta.3; wider device and environment coverage remains limited.
+- Upgrading from beta.3 requires no dashboard or JavaScript resource change; retain `?v=8`. Earlier releases need the matching card file and resource update.
+- No changes to storage, feeding, calibration, cloud polling or reminder automation relative to beta.3. Automatic supplementation remains simulation only. A cloud-free feeder mode is not included.
+
 ## 0.2.6-beta.3 — health dashboard ergonomics
 - Add a measurement directly from each pet card; preselect the pet and today's date, with confirmation before discarding an existing draft.
 - Highlight missing or old measurements using the optional card setting `weighing_warning_days` (default 7, 0 disables the warning).

@@ -5,10 +5,11 @@
   <img src="custom_components/mova_nutripal/brand/logo@2x.png" alt="MOVA NutriPal — community integration" width="380">
 </picture>
 
-**Experimental — unofficial community integration.** Tested device model: `mova.feeder.q2503` (NutriPal 10 Ultra). EU MOVA cloud; currently uses Europe/Paris for feeding dates. The 0.1.0 read-only version was tested in Home Assistant Core 2026.11.2. The 0.2.x release still requires live validation. No affiliation with MOVA or Dreame.
+**Unofficial community integration — stable release 0.2.6.** Tested device model: `mova.feeder.q2503` (NutriPal 10 Ultra). EU MOVA cloud; currently uses Europe/Paris for feeding dates. The 0.2.6 release promotes beta.3 after stable daily use reported by the maintainer. Experimental feeding diagnostics and manual controls still require individual validation; wider compatibility is not established. No affiliation with MOVA or Dreame.
 
 ## Features
 - Daily consumption, food bowl weight, dispensing count, desiccant lifetime and device status.
+- Local pet profiles, dated weights, shared food history, individual care records, optional photos and health reminders.
 - Hybrid feeding simulation that reserves the remaining autonomous schedule.
 - Passive calibration around scheduled meals, with a median of recent accepted measurements.
 - Optional manual one-portion supplement, disabled by default, with persistent lock on uncertain results.
@@ -31,7 +32,7 @@ Before the first publication, run `bash prepare.sh` using the existing local ups
 Report issues without tokens, passwords, device identifiers, camera URLs or private logs. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## Français
-Intégration non officielle et expérimentale pour la NutriPal 10 Ultra. Le mode hybride automatique reste en simulation. La calibration passive et le complément manuel doivent être validés dans HA avant utilisation. Conserver le programme autonome adapté aux animaux. Installation via un dépôt personnalisé HACS après publication d'une release ; redémarrer HA sans supprimer l'intégration existante. Le code Dreame et sa licence sont intégrés avant la première publication.
+Intégration communautaire non officielle pour la NutriPal 10 Ultra (version stable 0.2.6). Le suivi de santé est local ; la communication avec le distributeur dépend toujours du cloud MOVA. Le mode hybride automatique reste en simulation. La calibration passive et le complément manuel doivent être validés dans HA avant utilisation. Conserver le programme autonome adapté aux animaux. Installation via un dépôt personnalisé HACS après publication d'une release ; redémarrer HA sans supprimer l'intégration existante. Le code Dreame et sa licence sont intégrés avant la première publication.
 
 ## Assisted calibration
 
@@ -217,3 +218,16 @@ The warning is a visual setting, not a medical recommendation or a change to
 notification scheduling. Existing profiles, photos, weights, food periods and
 care records are retained. No backend behavior or storage format changes.
 Update the local card resource to `?v=8` using the matching release file.
+
+### Stable health release (v0.2.6)
+
+Version 0.2.6 promotes beta.3 without runtime changes. The health store, photos,
+profiles, weight and food histories, care records and reminder automation are
+unchanged. Back up HA and upgrade through HACS without removing the integration.
+See the [stable upgrade instructions](dashboard/README.md#stable-health-release-v026).
+An existing beta.3 interactive card can retain its current file and `?v=8` URL.
+Earlier releases should install the matching 0.2.6 card file and update the URL.
+Feeder communication still requires the MOVA cloud; cloud-free provisioning and
+control are outside the scope of this release. Automatic supplementation remains
+simulation only. Keep the autonomous feeding plan and validate device-specific
+behavior, especially after updating HA or feeder firmware.
